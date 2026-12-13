@@ -443,15 +443,22 @@ class IntermediateFusionConcat(nn.Module):
         )
 
     def _extract_eeg(self, x):
-        """Run EEGConvPoolClassifier up to 128-dim representation."""
+        """Extract a 128-dim representation from the configured EEG model."""
+        if isinstance(self.eeg_model, GRUAttentionClassifier):
+            gru_out, _ = self.eeg_model.gru(x)
+            scores = torch.tanh(gru_out) @ self.eeg_model.attention_vector
+            attention_weights = F.softmax(scores, dim=1).unsqueeze(2)
+            context = torch.sum(gru_out * attention_weights, dim=1)
+            context = self.eeg_model.dropout(context)
+            context = self.eeg_model.classifier[0](context)
+            return self.eeg_model.classifier[1](context)
+
         x = x.transpose(1, 2)
         x = self.eeg_model.conv(x)
-        # classifier: Flatten, Dropout, Linear(1920,128), ReLU, Dropout, Linear(128,2)
-        x = self.eeg_model.classifier[0](x)  # Flatten
-        x = self.eeg_model.classifier[1](x)  # Dropout
-        x = self.eeg_model.classifier[2](x)  # Linear -> 128
-        x = self.eeg_model.classifier[3](x)  # ReLU
-        return x  # (B, 128) — stop before final Dropout + Linear(128,2)
+        x = self.eeg_model.classifier[0](x)
+        x = self.eeg_model.classifier[1](x)
+        x = self.eeg_model.classifier[2](x)
+        return self.eeg_model.classifier[3](x)
 
     def _extract_speech(self, x):
         """Run SpeechConvPoolClassifier up to 128-dim representation."""
@@ -522,13 +529,22 @@ class IntermediateFusionGated(nn.Module):
         )
 
     def _extract_eeg(self, x):
+        """Run EEGConvPoolClassifier up to 128-dim representation."""
+        if isinstance(self.eeg_model, GRUAttentionClassifier):
+            gru_out, _ = self.eeg_model.gru(x)
+            scores = torch.tanh(gru_out) @ self.eeg_model.attention_vector
+            attention_weights = F.softmax(scores, dim=1).unsqueeze(2)
+            context = torch.sum(gru_out * attention_weights, dim=1)
+            context = self.eeg_model.dropout(context)
+            context = self.eeg_model.classifier[0](context)
+            return self.eeg_model.classifier[1](context)
+
         x = x.transpose(1, 2)
         x = self.eeg_model.conv(x)
         x = self.eeg_model.classifier[0](x)
         x = self.eeg_model.classifier[1](x)
         x = self.eeg_model.classifier[2](x)
-        x = self.eeg_model.classifier[3](x)
-        return x
+        return self.eeg_model.classifier[3](x)
 
     def _extract_speech(self, x):
         x = x.transpose(1, 2)

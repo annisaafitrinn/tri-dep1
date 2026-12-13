@@ -9,7 +9,7 @@ data:
 # Shared embedding files (best unimodal features)
 common:
   eeg_file: cbramod_embeddings_mumtaz.npy      # shape (60, 200)
-  speech_file: audio_embedding_hubert_lstm.npy  # shape (29, 512)
+  speech_file: audio_embedding_hubert_lstm_real.npy  # shape (29, 256)
   text_file: text_embedding_mpnet.npy         # shape (29, 768)
 
 configs:
@@ -18,14 +18,14 @@ configs:
 
   - name: early_concat
     eeg_file: cbramod_embeddings_mumtaz.npy
-    speech_file: audio_embedding_hubert_lstm.npy
+    speech_file: audio_embedding_hubert_lstm_real.npy
     text_file: text_embedding_mpnet.npy
     early_fusion: true
     model_class: EarlyFusionConcat
     model_kwargs:
       eeg_dim: 200
       eeg_seq_len: 60
-      speech_dim: 512
+      speech_dim: 256
       speech_hidden: 1024
       text_dim: 768
       text_hidden: 1024
@@ -41,14 +41,14 @@ configs:
 
   - name: early_concat_v2
     eeg_file: cbramod_embeddings_mumtaz.npy
-    speech_file: audio_embedding_hubert_lstm.npy
+    speech_file: audio_embedding_hubert_lstm_real.npy
     text_file: text_embedding_mpnet.npy
     early_fusion: true
     model_class: EarlyFusionConcat
     model_kwargs:
       eeg_dim: 200
       eeg_seq_len: 60
-      speech_dim: 512
+      speech_dim: 256
       speech_hidden: 256
       text_dim: 768
       text_hidden: 256
@@ -64,14 +64,14 @@ configs:
 
   - name: early_concat_v3
     eeg_file: cbramod_embeddings_mumtaz.npy
-    speech_file: audio_embedding_hubert_lstm.npy
+    speech_file: audio_embedding_hubert_lstm_real.npy
     text_file: text_embedding_mpnet.npy
     early_fusion: true
     model_class: EarlyFusionConcat
     model_kwargs:
       eeg_dim: 200
       eeg_seq_len: 60
-      speech_dim: 512
+      speech_dim: 256
       speech_hidden: 256
       text_dim: 768
       text_hidden: 256
@@ -89,14 +89,14 @@ configs:
 
   - name: early_bottleneck
     eeg_file: cbramod_embeddings_mumtaz.npy
-    speech_file: audio_embedding_hubert_lstm.npy
+    speech_file: audio_embedding_hubert_lstm_real.npy
     text_file: text_embedding_mpnet.npy
     early_fusion: true
     model_class: EarlyFusionBottleneck
     model_kwargs:
       eeg_dim: 200
       eeg_seq_len: 60
-      speech_dim: 512
+      speech_dim: 256
       speech_hidden: 1024
       text_dim: 768
       text_hidden: 1024
@@ -114,14 +114,14 @@ configs:
 
   - name: early_bottleneck_v2
     eeg_file: cbramod_embeddings_mumtaz.npy
-    speech_file: audio_embedding_hubert_lstm.npy
+    speech_file: audio_embedding_hubert_lstm_real.npy
     text_file: text_embedding_mpnet.npy
     early_fusion: true
     model_class: EarlyFusionBottleneck
     model_kwargs:
       eeg_dim: 200
       eeg_seq_len: 60
-      speech_dim: 512
+      speech_dim: 256
       speech_hidden: 256
       text_dim: 768
       text_hidden: 256
@@ -139,14 +139,14 @@ configs:
 
   - name: early_bottleneck_v3
     eeg_file: cbramod_embeddings_mumtaz.npy
-    speech_file: audio_embedding_hubert_lstm.npy
+    speech_file: audio_embedding_hubert_lstm_real.npy
     text_file: text_embedding_mpnet.npy
     early_fusion: true
     model_class: EarlyFusionBottleneck
     model_kwargs:
       eeg_dim: 200
       eeg_seq_len: 60
-      speech_dim: 512
+      speech_dim: 256
       speech_hidden: 256
       text_dim: 768
       text_hidden: 256

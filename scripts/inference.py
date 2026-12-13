@@ -88,6 +88,7 @@ MODEL_REGISTRY = {
 
 UNIMODAL_MODEL_CLS = {
     "EEGConvPoolClassifier": EEGConvPoolClassifier,
+    "GRUAttentionClassifier": GRUAttentionClassifier,
     "SpeechConvPoolClassifier": SpeechConvPoolClassifier,
     "LSTM1Classifier": LSTM1Classifier,
 }
