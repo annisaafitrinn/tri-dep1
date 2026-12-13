@@ -3,9 +3,9 @@
 # Usage: python scripts/inference.py --config configs/training/intermediate_fusion.yaml --all
 #
 # Requires pretrained unimodal checkpoints from:
-#   checkpoints/cbramod_mumtaz_conv/fold_{1-5}.pt
-#   checkpoints/hubert_bigru_conv/fold_{1-5}.pt
-#   checkpoints/macbert_lstm/fold_{1-5}.pt
+#   checkpoints/cbramod_mumtaz_gru_attn/fold_{1-5}.pt
+#   checkpoints/hubert_lstm_conv/fold_{1-5}.pt
+#   checkpoints/mpnet_lstm/fold_{1-5}.pt
 
 data:
   base_dir: data/split_dataset_june
@@ -14,17 +14,17 @@ data:
 # Pretrained unimodal models to freeze and extract representations from
 unimodal_checkpoints:
   eeg:
-    ckpt_dir: cbramod_mumtaz_conv
-    model_class: EEGConvPoolClassifier
-    model_kwargs: {input_dim: 200, seq_len: 60}
+    ckpt_dir: cbramod_mumtaz_gru_attn
+    model_class: GRUAttentionClassifier
+    model_kwargs: {input_dim: 200, hidden_dim: 256}
   speech:
-    ckpt_dir: hubert_bigru_conv
+    ckpt_dir: hubert_lstm_conv
     model_class: SpeechConvPoolClassifier
-    model_kwargs: {input_dim: 512, hidden_dim: 1024}
+    model_kwargs: {input_dim: 256, hidden_dim: 1024}
   text:
-    ckpt_dir: macbert_lstm
+    ckpt_dir: mpnet_lstm
     model_class: LSTM1Classifier
-    model_kwargs: {input_dim: 768, hidden_dim: 1024}
+    model_kwargs: {input_dim: 768, hidden_dim: 256}
 
 configs:
 
@@ -32,7 +32,7 @@ configs:
 
   - name: intermediate_concat
     eeg_file: cbramod_embeddings_mumtaz.npy
-    speech_file: audio_embedding_hubert_lstm.npy
+    speech_file: audio_embedding_hubert_lstm_real.npy
     text_file: text_embedding_mpnet.npy
     intermediate_fusion: true
     model_class: IntermediateFusionConcat
@@ -47,7 +47,7 @@ configs:
 
   - name: intermediate_concat_v2
     eeg_file: cbramod_embeddings_mumtaz.npy
-    speech_file: audio_embedding_hubert_lstm.npy
+    speech_file: audio_embedding_hubert_lstm_real.npy
     text_file: text_embedding_mpnet.npy
     intermediate_fusion: true
     model_class: IntermediateFusionConcat
@@ -64,7 +64,7 @@ configs:
 
   - name: intermediate_gated
     eeg_file: cbramod_embeddings_mumtaz.npy
-    speech_file: audio_embedding_hubert_lstm.npy
+    speech_file: audio_embedding_hubert_lstm_real.npy
     text_file: text_embedding_mpnet.npy
     intermediate_fusion: true
     model_class: IntermediateFusionGated
@@ -79,7 +79,7 @@ configs:
 
   - name: intermediate_gated_v2
     eeg_file: cbramod_embeddings_mumtaz.npy
-    speech_file: audio_embedding_hubert_lstm.npy
+    speech_file: audio_embedding_hubert_lstm_real.npy
     text_file: text_embedding_mpnet.npy
     intermediate_fusion: true
     model_class: IntermediateFusionGated
